@@ -1,9 +1,3 @@
-"""Core logic for the Answer Sheet Analyzer.
-
-Idea: compare a student's answer with the teacher's model answer and key
-points, turn that into a few numbers (features), and let a small
-classifier decide correct / partial / incorrect.
-"""
 import json
 import re
 
@@ -20,17 +14,13 @@ LABELS = ["incorrect", "partial", "correct"]
 FEATURE_NAMES = ["reference_similarity", "keypoint_mean", "keypoint_min", "length_ratio"]
 
 
-# ---------------------------------------------------------------- data
-
 def clean_text(text):
-    """Remove extra spaces/newlines. Missing values become an empty string."""
     if text is None or pd.isna(text):
         return ""
     return re.sub(r"\s+", " ", str(text)).strip()
 
 
 def load_data(data_dir="data"):
-    """Read the three data files and return (questions, responses, rubrics)."""
     questions = pd.read_csv(f"{data_dir}/questions.csv")
     responses = pd.read_csv(f"{data_dir}/responses.csv", keep_default_na=False)
     with open(f"{data_dir}/rubrics.json", encoding="utf-8") as f:
@@ -39,10 +29,6 @@ def load_data(data_dir="data"):
 
 
 def build_bank(questions, rubrics):
-    """Put everything about each question in one dictionary.
-
-    bank["Q1"] = {"question": ..., "model_answer": ..., "topic": ..., "key_points": [...]}
-    """
     bank = {}
     for _, row in questions.iterrows():
         qid = row["question_id"]
@@ -55,16 +41,7 @@ def build_bank(questions, rubrics):
     return bank
 
 
-# ---------------------------------------------------------------- similarity
-
 class TextSimilarity:
-    """Cosine similarity between two texts.
-
-    backend="tfidf": word counts weighted by importance (needs no download).
-    backend="sbert": sentence embeddings from all-MiniLM-L6-v2 (optional,
-                     downloads the model the first time).
-    """
-
     def __init__(self, backend="tfidf"):
         if backend not in ("tfidf", "sbert"):
             raise ValueError("backend must be 'tfidf' or 'sbert'")
@@ -74,7 +51,6 @@ class TextSimilarity:
         self.cache = {}
 
     def fit(self, texts):
-        """TF-IDF learns its vocabulary here. SBERT needs no fitting."""
         if self.backend == "tfidf":
             self.vectorizer = TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True)
             self.vectorizer.fit(texts)
@@ -82,7 +58,6 @@ class TextSimilarity:
         return self
 
     def embed(self, text):
-        """Turn a text into a vector (remembered so we do not repeat work)."""
         if text in self.cache:
             return self.cache[text]
         if self.backend == "tfidf":
@@ -96,7 +71,6 @@ class TextSimilarity:
         return vector
 
     def score(self, text_a, text_b):
-        """Cosine similarity between 0 and 1 (0 if either text has no known words)."""
         a = self.embed(text_a)
         b = self.embed(text_b)
         size = np.linalg.norm(a) * np.linalg.norm(b)
@@ -105,14 +79,12 @@ class TextSimilarity:
         return float(np.dot(a, b) / size)
 
     def __getstate__(self):
-        # The SBERT model is big, so it is not saved with the grader.
+        # keep the large SBERT model out of the saved file
         state = self.__dict__.copy()
         state["encoder"] = None
         state["cache"] = {}
         return state
 
-
-# ---------------------------------------------------------------- features
 
 def split_sentences(answer):
     parts = re.split(r"(?<=[.!?])\s+|\n+", answer)
@@ -120,16 +92,8 @@ def split_sentences(answer):
 
 
 def get_features(answer, info, similarity):
-    """Make the 4 numbers for one answer. Also return evidence for each key point.
-
-    reference_similarity: similarity to the model answer
-    keypoint_mean:        average of the best match found for each key point
-    keypoint_min:         the weakest key point (missing a point lowers this)
-    length_ratio:         answer length / model answer length, capped at 3
-    """
     reference_similarity = similarity.score(answer, info["model_answer"])
 
-    # A key point can match any single sentence or the whole answer.
     candidates = split_sentences(answer) + [answer]
     keypoint_scores = []
     evidence = []
@@ -157,11 +121,7 @@ def get_features(answer, info, similarity):
     return features, evidence
 
 
-# ---------------------------------------------------------------- grader
-
 class AnswerGrader:
-    """Fit on labelled answers, then predict labels for new answers."""
-
     def __init__(self, backend="tfidf"):
         self.backend = backend
         self.similarity = TextSimilarity(backend)
@@ -172,11 +132,9 @@ class AnswerGrader:
         self.bank = None
 
     def fit(self, train, bank):
-        """train: DataFrame with question_id, student_answer, label."""
         self.bank = bank
         train = train[train["label"] != "blank"]
 
-        # TF-IDF vocabulary comes only from training answers and teacher text.
         corpus = [clean_text(a) for a in train["student_answer"]]
         for info in bank.values():
             corpus.append(info["model_answer"])
@@ -188,7 +146,6 @@ class AnswerGrader:
         return self
 
     def feature_matrix(self, data):
-        """Return (numbers for every row, evidence for every row)."""
         rows = []
         all_evidence = []
         for _, row in data.iterrows():
@@ -202,7 +159,6 @@ class AnswerGrader:
         return np.array(rows), all_evidence
 
     def predict_table(self, data):
-        """Add predicted_label and the feature columns to a copy of data."""
         result = data.copy().reset_index(drop=True)
         result["predicted_label"] = "blank"
         for name in FEATURE_NAMES:
@@ -217,7 +173,6 @@ class AnswerGrader:
         return result
 
     def predict_one(self, question_id, answer):
-        """Predict one answer. Returns label, numbers and key point evidence."""
         answer = clean_text(answer)
         if question_id not in self.bank:
             raise ValueError(f"Unknown question_id: {question_id}")
@@ -240,14 +195,7 @@ class AnswerGrader:
         return joblib.load(path)
 
 
-# ---------------------------------------------------------------- analysis
-
 def summarize(predictions, bank, by="question_id"):
-    """Count labels per question (or per topic) and find the weak ones.
-
-    not_fully_correct_pct = (partial + incorrect) / (correct + partial + incorrect)
-    Blank answers are counted separately and are not treated as incorrect.
-    """
     data = predictions.copy()
     data["topic"] = data["question_id"].map(lambda q: bank[q]["topic"])
 
@@ -266,12 +214,6 @@ def summarize(predictions, bank, by="question_id"):
 
 
 def group_similar_mistakes(predictions, similarity, min_group_size=2, distance_threshold=0.8):
-    """Find recurring mistakes: group similar partial/incorrect answers.
-
-    Answers are only grouped with other answers to the SAME question.
-    Two answers are close when their cosine similarity is high
-    (distance = 1 - similarity). Returns the biggest groups first.
-    """
     wrong = predictions[predictions["predicted_label"].isin(["partial", "incorrect"])]
     groups = []
 

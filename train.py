@@ -1,12 +1,3 @@
-"""Train and evaluate the grader.
-
-    python train.py                  # TF-IDF (no downloads)
-    python train.py --backend sbert  # needs sentence-transformers + internet once
-
-Evaluation uses 5-fold cross-validation. Answers that share a
-variant_group (reworded copies of the same idea) always stay in the same
-fold, so the model is never tested on a near-copy of something it trained on.
-"""
 import argparse
 import json
 from collections import Counter
@@ -24,13 +15,11 @@ def macro_f1(y_true, y_pred):
 
 
 def threshold_predict(similarity, low, high):
-    """Baseline: below low = incorrect, below high = partial, else correct."""
     return np.where(similarity < low, "incorrect",
                     np.where(similarity < high, "partial", "correct"))
 
 
 def best_thresholds(similarity, labels):
-    """Try many (low, high) pairs on the training data and keep the best."""
     best = (0.0, 0.0, -1.0)
     steps = np.linspace(0, 1, 41)
     for low in steps:
@@ -43,7 +32,6 @@ def best_thresholds(similarity, labels):
 
 
 def cross_validate(data, bank, backend):
-    """Return a table of true labels and the predictions of each method."""
     folds = GroupKFold(n_splits=5)
     pieces = []
 
@@ -55,9 +43,7 @@ def cross_validate(data, bank, backend):
         X_train, _ = grader.feature_matrix(train)
         X_test, _ = grader.feature_matrix(test)
 
-        # Baseline 1: always predict the most common training label.
         most_common = Counter(train["label"]).most_common(1)[0][0]
-        # Baseline 2: thresholds on similarity to the model answer.
         low, high = best_thresholds(X_train[:, 0], train["label"])
 
         piece = test[["response_id", "question_id", "student_answer", "label"]].copy()
@@ -96,7 +82,6 @@ def main():
     print("Confusion matrix (rows = true, columns = predicted)")
     print(pd.DataFrame(matrix, index=LABELS, columns=LABELS))
 
-    # Train the final model on all labelled answers and save it.
     final_grader = AnswerGrader(args.backend).fit(data, bank)
     final_grader.save(f"models/{args.backend}.joblib")
 

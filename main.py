@@ -1,9 +1,3 @@
-"""FastAPI backend.
-
-    python train.py
-    python -m uvicorn main:app --reload
-    open http://127.0.0.1:8000
-"""
 import io
 from pathlib import Path
 
@@ -23,7 +17,6 @@ graders: dict[str, AnswerGrader] = {}
 
 
 def get_grader(backend: str = "tfidf") -> AnswerGrader:
-    """Load the model for the requested backend (tfidf or sbert), caching it in memory."""
     if backend not in ("tfidf", "sbert"):
         backend = "tfidf"
     if backend not in graders:
@@ -39,12 +32,10 @@ def get_grader(backend: str = "tfidf") -> AnswerGrader:
     return graders[backend]
 
 
-# Preload the default TF-IDF grader
 grader = get_grader("tfidf")
 
 
 def to_records(table):
-    """DataFrame -> list of dicts, with missing numbers as None (valid JSON)."""
     table = table.astype(object).where(table.notna(), None)
     return table.to_dict("records")
 
@@ -100,7 +91,6 @@ def predict(item: AnswerIn):
 
 @app.post("/api/analyze")
 def analyze(item: CsvIn):
-    """Grade a whole CSV (response_id, question_id, student_answer)."""
     try:
         data = pd.read_csv(io.StringIO(item.csv_text), dtype=str, keep_default_na=False)
     except Exception:

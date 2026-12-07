@@ -61,7 +61,6 @@
     position: relative;
     overflow-x: hidden;
 
-    /* Academic Answer Sheet Coordinate Grid & Blueprint Matrix */
     background-image:
       radial-gradient(circle at 1px 1px, rgba(29, 78, 216, 0.16) 1.2px, transparent 0),
       linear-gradient(to right, rgba(99, 102, 241, 0.05) 1px, transparent 1px),
@@ -77,7 +76,6 @@
     background-attachment: fixed;
   }
 
-  /* Academic Background Architecture: Ambient Liquid Glow Orbs & Answer Sheet Patterns */
   .bg-ambient-layer {
     position: fixed;
     inset: 0;
@@ -86,7 +84,6 @@
     overflow: hidden;
   }
 
-  /* Glowing Liquid Caustic Orbs */
   .ambient-orb {
     position: absolute;
     border-radius: 50%;
@@ -124,7 +121,6 @@
     100% { transform: translate(-28px, 24px) scale(0.95); }
   }
 
-  /* Authentic Exam Paper Watermark Guide: Academic Margin Rule & OMR Matrix */
   .exam-guide-lines {
     position: absolute;
     inset: 0;
@@ -150,7 +146,6 @@
   .exam-margin-rule.rule-left { left: 10px; }
   .exam-margin-rule.rule-right { right: 10px; }
 
-  /* Academic OMR Bubble Matrix Watermark on lateral edges */
   .omr-bubble-col {
     position: absolute;
     top: 130px;
@@ -176,7 +171,6 @@
     background: var(--brand-primary);
   }
 
-  /* Academic Corner Registration Marks */
   .reg-cross {
     position: absolute;
     width: 16px;
@@ -191,7 +185,6 @@
     .omr-bubble-col, .exam-margin-rule { display: none; }
   }
 
-  /* Content Container */
   .container {
     max-width: 1140px;
     margin: 0 auto;
@@ -199,7 +192,6 @@
     z-index: 1;
   }
 
-  /* ================= HEADER & CORPORATE TEXT LOGO ================= */
   header {
     display: flex;
     justify-content: space-between;
@@ -211,7 +203,6 @@
     gap: 1.25rem;
   }
 
-  /* Bespoke Corporate Wordmark Text Logo */
   .brand-logo-unit {
     display: flex;
     flex-direction: column;
@@ -258,7 +249,6 @@
     margin-top: 0.15rem;
   }
 
-  /* ================= ULTRA LIQUID GLASS NAVIGATION TABS ================= */
   .liquid-tabs-nav {
     display: inline-flex;
     align-items: center;
@@ -278,7 +268,6 @@
       inset 0 -1.5px 2px 0 rgba(0, 0, 0, 0.03);
     gap: 0.35rem;
   }
-  /* Specular top glass reflection curve */
   .liquid-tabs-nav::before {
     content: "";
     position: absolute;
@@ -340,7 +329,6 @@
     transform: scale(1.1);
   }
 
-  /* ================= CLEAN MODEL SELECTOR (NO LIQUID GLASS) ================= */
   .model-select-group {
     display: flex;
     background: #f1f5f9;
@@ -381,7 +369,6 @@
     box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
   }
 
-  /* Tab Panes */
   .tab-content { display: none; }
   .tab-content.active {
     display: block;
@@ -392,7 +379,6 @@
     to { opacity: 1; transform: translateY(0) scale(1); }
   }
 
-  /* ================= LIQUID GLASS CARD SYSTEM ================= */
   .liquid-glass-card {
     background: linear-gradient(135deg, rgba(255, 255, 255, 0.74) 0%, rgba(255, 255, 255, 0.54) 100%);
     backdrop-filter: blur(28px) saturate(200%);
@@ -412,7 +398,6 @@
     overflow: hidden;
     transition: box-shadow 0.28s var(--ease-smooth), border-color 0.28s ease;
   }
-  /* Specular Top Border Sheen */
   .liquid-glass-card::before {
     content: "";
     position: absolute;
@@ -422,7 +407,6 @@
     pointer-events: none;
   }
 
-  /* All cards remain anchored and do NOT pop up or move on hover */
   .liquid-glass-card:hover,
   .liquid-glass-card.interactive-hover:hover {
     transform: none !important;
@@ -464,7 +448,6 @@
     margin-top: 0.18rem;
   }
 
-  /* Single Answer Grader Layout */
   .split-layout {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -535,7 +518,6 @@
     text-decoration: underline;
   }
 
-  /* Liquid Glass Buttons */
   .btn {
     display: inline-flex;
     align-items: center;
@@ -603,7 +585,6 @@
     flex-shrink: 0;
   }
 
-  /* Liquid Glass Verdict Banner */
   .verdict-banner {
     padding: 1.35rem 1.25rem;
     border-radius: var(--radius-md);
@@ -662,7 +643,6 @@
     opacity: 0.92;
   }
 
-  /* Similarity Progress */
   .metric-progress-wrap {
     margin-bottom: 1.35rem;
   }
@@ -694,7 +674,6 @@
     box-shadow: 0 0 10px rgba(37, 99, 235, 0.4);
   }
 
-  /* Rubric Key Points Checklist */
   .checklist-item {
     display: flex;
     gap: 0.85rem;
@@ -785,7 +764,6 @@
     margin-bottom: 1rem;
   }
 
-  /* Inline Notification Banner */
   .inline-alert {
     padding: 0.85rem 1rem;
     border-radius: var(--radius-sm);
@@ -803,7 +781,6 @@
   }
   .inline-alert.show { display: flex; animation: liquidTabFade 0.2s ease; }
 
-  /* ================= CLASS DIAGNOSTICS ================= */
   .upload-box {
     border: 2px dashed rgba(148, 163, 184, 0.6);
     border-radius: var(--radius-md);
@@ -840,7 +817,6 @@
     margin-top: 1.15rem;
   }
 
-  /* Liquid Glass KPI Metric Grid */
   .kpi-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -902,7 +878,6 @@
     margin-top: 0.4rem;
   }
 
-  /* Stacked Bar Charts */
   .chart-legend {
     display: flex;
     gap: 1.35rem;
@@ -987,7 +962,6 @@
   .bar-segment.incorrect { background: var(--incorrect); }
   .bar-segment.blank { background: var(--blank); }
 
-  /* Misconception Cards */
   .misconception-card {
     border: 1px solid rgba(226, 232, 240, 0.88);
     border-left: 4px solid var(--incorrect);
@@ -1063,7 +1037,6 @@
     font-style: italic;
   }
 
-  /* Table styling */
   .table-container {
     overflow-x: auto;
     border: 1px solid rgba(226, 232, 240, 0.85);
@@ -1108,18 +1081,15 @@
 </head>
 <body>
 
-<!-- Academic Ambient Pattern & Exam Rule Guide Layer -->
 <div class="bg-ambient-layer" aria-hidden="true">
   <div class="ambient-orb orb-1"></div>
   <div class="ambient-orb orb-2"></div>
   <div class="ambient-orb orb-3"></div>
 
   <div class="exam-guide-lines">
-    <!-- Academic Exam Margin Rule -->
     <div class="exam-margin-rule rule-left"></div>
     <div class="exam-margin-rule rule-right"></div>
 
-    <!-- Academic OMR Matrix Guides on lateral edges -->
     <div class="omr-bubble-col left-col">
       <div class="omr-bubble-row"><div class="omr-dot fill"></div><div class="omr-dot"></div><div class="omr-dot"></div><div class="omr-dot"></div></div>
       <div class="omr-bubble-row"><div class="omr-dot"></div><div class="omr-dot fill"></div><div class="omr-dot"></div><div class="omr-dot"></div></div>
@@ -1141,7 +1111,6 @@
       <div class="omr-bubble-row"><div class="omr-dot"></div><div class="omr-dot fill"></div><div class="omr-dot"></div><div class="omr-dot"></div></div>
     </div>
 
-    <!-- Registration Marks -->
     <svg class="reg-cross top-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
       <line x1="12" y1="2" x2="12" y2="22"/>
       <line x1="2" y1="12" x2="22" y2="12"/>
@@ -1156,7 +1125,6 @@
 </div>
 
 <div class="container">
-  <!-- Top Navigation & Brand Header with Decorated Wordmark Text Logo -->
   <header>
     <div class="brand-logo-unit">
       <div class="wordmark-row">
@@ -1168,11 +1136,9 @@
       <div class="wm-accent-beam" aria-hidden="true"></div>
     </div>
 
-    <!-- Liquid Glass Navigation Tabs anchored to the Top-Right Corner -->
     <nav class="liquid-tabs-nav" aria-label="Main Navigation">
       <button class="liquid-tab-btn active" id="btn-tab-single" onclick="switchTab('single')">
         <span class="tab-svg-icon">
-          <!-- Rare Assessment Stylus / Diagnostic Calibration Quill Icon -->
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="m14 3.5 6.5 6.5-12 12-5.5 1 1-5.5L14 3.5z"/>
             <path d="M12.5 5 19 11.5"/>
@@ -1185,7 +1151,6 @@
       </button>
       <button class="liquid-tab-btn" id="btn-tab-diagnostics" onclick="switchTab('diagnostics')">
         <span class="tab-svg-icon">
-          <!-- Rare Diagnostic Telemetry Matrix & Waveform Radar Icon -->
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 3v18h18"/>
             <path d="M4 17c3-4 5-8 8-4s5-6 8-8"/>
@@ -1199,16 +1164,13 @@
     </nav>
   </header>
 
-  <!-- ================= TAB 1 (DEFAULT FIRST TAB): SINGLE ANSWER GRADER ================= -->
   <main id="tab-single" class="tab-content active">
     <div class="split-layout">
-      <!-- Left Panel: Input & Question Setup in Liquid Glass Card -->
       <div class="liquid-glass-card" id="card-evaluate-answer">
         <div class="card-header">
           <div>
             <h2 class="card-title">
               <span class="card-title-icon">
-                <!-- Rare Optical Exam Reticle Scanner Icon -->
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="12" cy="12" r="9"/>
                   <path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>
@@ -1226,7 +1188,6 @@
           <label class="form-label" for="single-question-select">Select Question</label>
           <select id="single-question-select" onchange="onQuestionChange()"></select>
           <span class="toggle-link" onclick="toggleModelAnswerPreview()">
-            <!-- Rare Aperture Insight Key / Illuminated Benchmark Aperture -->
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="4"/>
               <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
@@ -1245,7 +1206,6 @@
           <textarea id="single-answer-input" placeholder="Type or paste the student's short answer here..."></textarea>
         </div>
 
-        <!-- Clean Model Selection (Right above Grade Answer, No Liquid Glass) -->
         <div class="form-group" style="margin-bottom: 1.15rem;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.45rem;">
             <label class="form-label" style="margin-bottom: 0; font-size: 0.82rem;">Evaluation Model</label>
@@ -1265,7 +1225,6 @@
 
         <button class="btn btn-primary" id="btn-grade-single" onclick="gradeSingleAnswer()" style="width: 100%; justify-content: center;">
           <span class="btn-icon">
-            <!-- Rare Assessment Scoring Execution Pulse / Checkmark Quill -->
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="m5 12 4 4L19 6"/>
               <path d="M19 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h8"/>
@@ -1276,13 +1235,11 @@
         <div id="single-error-alert" class="inline-alert error"></div>
       </div>
 
-      <!-- Right Panel: Real-time Rubric Inspector in Liquid Glass Card -->
       <div class="liquid-glass-card" id="single-result-card">
         <div class="card-header">
           <div>
             <h2 class="card-title">
               <span class="card-title-icon">
-                <!-- Rare Analytical Prism Gauge / Dual-Standard Comparator Icon -->
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M12 2 3 19h18L12 2z"/>
                   <path d="M12 9v4"/>
@@ -1299,7 +1256,6 @@
 
         <div id="single-inspector-placeholder" class="empty-state">
           <div class="empty-svg-wrap">
-            <!-- Holographic Exam Answer Sheet with Ruled Prompt Lines & Stamp -->
             <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
               <polyline points="14 2 14 8 20 8"/>
@@ -1312,13 +1268,11 @@
         </div>
 
         <div id="single-inspector-content" style="display: none;">
-          <!-- Liquid Glass Verdict Banner -->
           <div id="verdict-banner" class="verdict-banner correct">
             <div class="verdict-title" id="verdict-text">CORRECT</div>
             <div class="verdict-subtitle" id="verdict-desc">Response satisfies required rubric points.</div>
           </div>
 
-          <!-- Overall Similarity Progress Bar -->
           <div class="metric-progress-wrap">
             <div class="metric-header">
               <span>Similarity to Teacher Model Answer</span>
@@ -1329,7 +1283,6 @@
             </div>
           </div>
 
-          <!-- Rubric Key Points Checklist -->
           <div style="font-size: 0.86rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--text-primary); display: flex; align-items: center; gap: 0.45rem;">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--brand-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
@@ -1343,15 +1296,12 @@
     </div>
   </main>
 
-  <!-- ================= TAB 2: CLASS DIAGNOSTICS ================= -->
   <main id="tab-diagnostics" class="tab-content">
-    <!-- Upload Box in Liquid Glass Card -->
     <div class="liquid-glass-card" id="card-analyze-upload">
       <div class="card-header">
         <div>
           <h2 class="card-title">
             <span class="card-title-icon">
-              <!-- Rare Batch Submissions Intake Vault Icon -->
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
                 <path d="m22 7-10 6L2 7"/>
@@ -1367,7 +1317,6 @@
 
       <div class="upload-box" id="drop-zone">
         <div class="upload-icon-badge">
-          <!-- Rare Dual-Sheet Exam Paper Tray with Ingest Indicator -->
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="5" y="3" width="14" height="14" rx="2"/>
             <path d="M9 3V1h6v2"/>
@@ -1383,7 +1332,6 @@
           Expected columns: <code>response_id</code>, <code>question_id</code>, <code>student_answer</code>
         </p>
 
-        <!-- Clean Model Selection for Batch Analysis -->
         <div style="display: flex; justify-content: center; margin-bottom: 1.25rem;">
           <div style="max-width: 320px; width: 100%; text-align: left;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
@@ -1407,7 +1355,6 @@
           <input type="file" id="csv-file-input" accept=".csv" style="display: none;" onchange="handleFileSelected(event)">
           <button class="btn btn-secondary" onclick="document.getElementById('csv-file-input').click()">
             <span class="btn-icon">
-              <!-- Rare Structured Exam Archive Folder -->
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z"/>
                 <line x1="8" y1="13" x2="16" y2="13"/>
@@ -1419,7 +1366,6 @@
           <span style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted);">or</span>
           <button class="btn btn-primary" id="btn-load-demo" onclick="loadDemoDataset()">
             <span class="btn-icon">
-              <!-- Rare Preloaded Cohort Exam Bundle -->
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
                 <rect x="8" y="2" width="8" height="4" rx="1"/>
@@ -1433,15 +1379,12 @@
       </div>
     </div>
 
-    <!-- Diagnostic Results Section (Hidden until CSV analyzed) -->
     <div id="diagnostics-results" style="display: none;">
-      <!-- Liquid Glass KPI Metric Grid -->
       <div class="kpi-grid">
         <div class="kpi-card">
           <div class="kpi-top-row">
             <span class="kpi-label">Total Answers</span>
             <span class="kpi-icon">
-              <!-- Rare Stacked Exam Papers with Margin Tally Icon -->
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/>
                 <path d="M3 7v13a2 2 0 0 0 2 2h12"/>
@@ -1459,7 +1402,6 @@
           <div class="kpi-top-row">
             <span class="kpi-label">Class Mastery Rate</span>
             <span class="kpi-icon" style="background: rgba(5, 150, 105, 0.12); color: var(--correct);">
-              <!-- Rare Academic Laurel Target Precision Gauge -->
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="9"/>
                 <circle cx="12" cy="12" r="5" stroke-dasharray="2 2"/>
@@ -1475,7 +1417,6 @@
           <div class="kpi-top-row">
             <span class="kpi-label">Hardest Topic</span>
             <span class="kpi-icon" style="background: rgba(225, 29, 72, 0.12); color: var(--incorrect);">
-              <!-- Rare Cognitive Difficulty Hurdle Apex Beacon -->
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="m10.29 3.86-8.6 15A2 2 0 0 0 3.42 22h17.16a2 2 0 0 0 1.73-3.14l-8.6-15a2 2 0 0 0-3.42 0z"/>
                 <line x1="12" y1="9" x2="12" y2="13"/>
@@ -1491,7 +1432,6 @@
           <div class="kpi-top-row">
             <span class="kpi-label">Misconceptions</span>
             <span class="kpi-icon" style="background: rgba(217, 119, 6, 0.12); color: var(--partial);">
-              <!-- Rare Cognitive Misconception Divergence Nexus -->
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="6" cy="12" r="3"/>
                 <circle cx="18" cy="6" r="3"/>
@@ -1506,7 +1446,6 @@
         </div>
       </div>
 
-      <!-- Chart Legend & Engine Indicator -->
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.75rem;">
         <div class="chart-legend" style="margin-bottom: 0;">
           <div class="legend-item"><span class="legend-dot" style="background: var(--correct);"></span> Correct</div>
@@ -1517,13 +1456,11 @@
         <span id="diag-model-badge" class="pill-badge pill-neutral" style="font-size: 0.76rem; font-weight: 700;">Engine: TF-IDF</span>
       </div>
 
-      <!-- Question Difficulty Chart in Liquid Glass Card -->
       <div class="liquid-glass-card">
         <div class="card-header">
           <div>
             <h3 class="card-title">
               <span class="card-title-icon">
-                <!-- Rare Ranked Diagnostic Tier Staircase -->
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M4 20h16"/>
                   <path d="M6 20V15h4v5"/>
@@ -1539,13 +1476,11 @@
         <div id="question-bars" class="bar-list"></div>
       </div>
 
-      <!-- Topic Breakdown Chart in Liquid Glass Card -->
       <div class="liquid-glass-card">
         <div class="card-header">
           <div>
             <h3 class="card-title">
               <span class="card-title-icon">
-                <!-- Rare Curriculum Taxonomy Hierarchy Modules -->
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="3" y="3" width="7" height="7" rx="1.5"/>
                   <rect x="14" y="3" width="7" height="7" rx="1.5"/>
@@ -1562,13 +1497,11 @@
         <div id="topic-bars" class="bar-list"></div>
       </div>
 
-      <!-- Recurring Misconceptions in Liquid Glass Card -->
       <div class="liquid-glass-card">
         <div class="card-header">
           <div>
             <h3 class="card-title">
               <span class="card-title-icon">
-                <!-- Rare Semantic Anomaly Scatter Cluster -->
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="12" cy="12" r="3"/>
                   <circle cx="5" cy="8" r="2" fill="currentColor" fill-opacity="0.25"/>
@@ -1585,13 +1518,11 @@
         <div id="misconception-list"></div>
       </div>
 
-      <!-- Complete Answer Log in Liquid Glass Card -->
       <div class="liquid-glass-card">
         <div class="card-header">
           <div>
             <h3 class="card-title">
               <span class="card-title-icon">
-                <!-- Rare Official Exam Ledger Register -->
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="3" y="3" width="18" height="18" rx="2"/>
                   <path d="M3 9h18"/>
@@ -1606,7 +1537,6 @@
           <div style="display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap;">
             <div style="position: relative; display: inline-flex; align-items: center;">
               <span style="position: absolute; left: 0.65rem; color: var(--text-muted); pointer-events: none; display: inline-flex;">
-                <!-- Rare Precision Optical Search Lens -->
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="11" cy="11" r="8"/>
                   <line x1="21" y1="21" x2="16.65" y2="16.65"/>
@@ -1645,7 +1575,6 @@
 </div>
 
 <script>
-// Global State
 let questionBank = {};
 let latestAnalysisData = null;
 let currentBackend = "tfidf";
@@ -1653,25 +1582,21 @@ let currentBackend = "tfidf";
 function setBackend(backend) {
   currentBackend = backend;
 
-  // Update Single Grader buttons
   const btnTfidf = document.getElementById("btn-model-tfidf");
   const btnSbert = document.getElementById("btn-model-sbert");
   if (btnTfidf) btnTfidf.classList.toggle("active", backend === "tfidf");
   if (btnSbert) btnSbert.classList.toggle("active", backend === "sbert");
 
-  // Update Diagnostics buttons
   const btnDiagTfidf = document.getElementById("btn-diag-tfidf");
   const btnDiagSbert = document.getElementById("btn-diag-sbert");
   if (btnDiagTfidf) btnDiagTfidf.classList.toggle("active", backend === "tfidf");
   if (btnDiagSbert) btnDiagSbert.classList.toggle("active", backend === "sbert");
 
-  // Update hints
   const singleHint = document.getElementById("single-model-hint");
   if (singleHint) singleHint.textContent = backend === "sbert" ? "Sentence-BERT (Deep semantic embeddings)" : "TF-IDF (Fast word matching)";
   const diagHint = document.getElementById("diag-model-hint");
   if (diagHint) diagHint.textContent = backend === "sbert" ? "Sentence-BERT (Deep semantics)" : "TF-IDF";
 
-  // Update status badges
   const badgeText = backend === "sbert" ? "Engine: Sentence-BERT" : "Engine: TF-IDF";
   const singleBadge = document.getElementById("single-model-badge");
   if (singleBadge) singleBadge.textContent = badgeText;
@@ -1679,7 +1604,6 @@ function setBackend(backend) {
   if (diagBadge) diagBadge.textContent = badgeText;
 }
 
-// Tab Switching
 function switchTab(tabId) {
   document.querySelectorAll('.liquid-tab-btn').forEach(btn => btn.classList.remove('active'));
   document.querySelectorAll('.tab-content').forEach(pane => pane.classList.remove('active'));
@@ -1697,7 +1621,6 @@ function switchTab(tabId) {
   }
 }
 
-// Helpers
 function escapeHtml(text) {
   if (!text) return "";
   const div = document.createElement("div");
@@ -1705,7 +1628,6 @@ function escapeHtml(text) {
   return div.innerHTML;
 }
 
-// Fetch Initial Questions
 async function initQuestions() {
   try {
     const res = await fetch("/api/questions");
@@ -1740,7 +1662,6 @@ function toggleModelAnswerPreview() {
   box.classList.toggle("show");
 }
 
-// Single Answer Grading
 async function gradeSingleAnswer() {
   const questionId = document.getElementById("single-question-select").value;
   const answer = document.getElementById("single-answer-input").value;
@@ -1800,12 +1721,10 @@ function renderSingleResult(result) {
   if (result.label === "blank") desc = "Empty submission; enter student text above to grade against rubric.";
   document.getElementById("verdict-desc").textContent = desc;
 
-  // Overall Similarity Bar
   const sim = (result.features && typeof result.features.reference_similarity === "number") ? result.features.reference_similarity : 0;
   document.getElementById("metric-sim-val").textContent = sim.toFixed(2);
   document.getElementById("metric-sim-bar").style.width = Math.min(100, Math.round(sim * 100)) + "%";
 
-  // Key-points checklist with Rare Precision Vector Badges
   const container = document.getElementById("keypoint-checklist");
   container.innerHTML = "";
 
@@ -1816,7 +1735,6 @@ function renderSingleResult(result) {
 
   if (result.key_points && result.key_points.length > 0) {
     result.key_points.forEach(kp => {
-      // Intuitively determine pass / warn / fail based on score & label
       const isPass = kp.similarity >= 0.16 || (result.label === "correct" && kp.similarity >= 0.07);
       const isWarn = !isPass && (kp.similarity >= 0.05 || result.label === "partial");
 
@@ -1871,7 +1789,6 @@ function renderSingleResult(result) {
   }
 }
 
-// Batch CSV Processing
 function handleFileSelected(event) {
   const file = event.target.files[0];
   if (!file) return;
@@ -1936,7 +1853,6 @@ async function submitCsvAnalysis(csvText) {
 function renderDiagnostics(data) {
   document.getElementById("diagnostics-results").style.display = "block";
 
-  // 1. Calculate KPI Metrics
   const total = data.responses.length;
   const correctCount = data.responses.filter(r => r.predicted_label === "correct").length;
   const masteryRate = total > 0 ? ((correctCount / total) * 100).toFixed(1) : 0;
@@ -1946,14 +1862,13 @@ function renderDiagnostics(data) {
   document.getElementById("kpi-mastery").textContent = `${masteryRate}%`;
 
   if (data.by_topic && data.by_topic.length > 0) {
-    const hardestTopic = data.by_topic[0]; // Weakest first
+    const hardestTopic = data.by_topic[0];
     document.getElementById("kpi-hardest-topic").textContent = hardestTopic.topic;
     document.getElementById("kpi-hardest-pct").textContent = `${hardestTopic.not_fully_correct_pct}% struggled`;
   }
 
   document.getElementById("kpi-clusters").textContent = data.mistake_groups ? data.mistake_groups.length : 0;
 
-  // 2. Render Question Bars
   renderStackedBars("question-bars", data.by_question, item => {
     const qInfo = questionBank[item.question_id];
     const qText = qInfo ? qInfo.question : item.question_id;
@@ -1965,17 +1880,14 @@ function renderDiagnostics(data) {
     };
   });
 
-  // 3. Render Topic Bars
   renderStackedBars("topic-bars", data.by_topic, item => ({
     title: item.topic,
     topicTag: "",
     missPct: item.not_fully_correct_pct
   }));
 
-  // 4. Render Misconception Clusters
   renderMisconceptions(data.mistake_groups);
 
-  // 5. Render Response Table
   renderResponsesTable(data.responses);
 }
 
@@ -2106,7 +2018,6 @@ function filterResponsesTable() {
   });
 }
 
-// Drag & Drop
 const dropZone = document.getElementById("drop-zone");
 ['dragenter', 'dragover'].forEach(eventName => {
   dropZone.addEventListener(eventName, (e) => { e.preventDefault(); dropZone.style.borderColor = "var(--brand-primary)"; }, false);
@@ -2124,7 +2035,6 @@ dropZone.addEventListener('drop', (e) => {
   }
 });
 
-// Initialize on Load
 initQuestions();
 </script>
 </body>
